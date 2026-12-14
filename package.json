@@ -1,0 +1,27 @@
+{
+  "name": "ktm-bikeville",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "assets": "python3 tools/make_all.py",
+    "film-sets": "python3 scripts/make_film_sets.py",
+    "bike-maps": "python3 scripts/make_bike_maps.py",
+    "check:fit": "node scripts/check-fit.mjs",
+    "check:visit": "node scripts/check-visit.mjs",
+    "measure": "node scripts/measure.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "lenis": "1.3.30",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

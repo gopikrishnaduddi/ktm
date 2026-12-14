@@ -1,0 +1,42 @@
+{
+  "1290-super-adventure-s": {
+    "size": [918, 629],
+    "rear": [0.2527, 0.9762],
+    "front": [0.8208, 0.9746],
+    "headlight": [0.8028, 0.2576],
+    "photoFinish": "factory-orange",
+    "mask": false
+  },
+  "1390-super-duke-r": {
+    "size": [918, 629],
+    "rear": [0.1961, 0.938],
+    "front": [0.8279, 0.938],
+    "headlight": [0.6972, 0.3975],
+    "photoFinish": "factory-orange",
+    "mask": false
+  },
+  "350-exc-f": {
+    "size": [900, 634],
+    "rear": [0.1994, 1.0],
+    "front": [0.7994, 1.0],
+    "headlight": [0.7138, 0.2505],
+    "photoFinish": "podium-white",
+    "mask": true
+  },
+  "390-enduro-r": {
+    "size": [1000, 1000],
+    "rear": [0.274, 0.785],
+    "front": [0.7975, 0.884],
+    "headlight": [0.667, 0.316],
+    "photoFinish": "factory-orange",
+    "mask": false
+  },
+  "rc-390": {
+    "size": [1000, 1000],
+    "rear": [0.2445, 0.761],
+    "front": [0.818, 0.937],
+    "headlight": [0.671, 0.588],
+    "photoFinish": "factory-blue",
+    "mask": true
+  }
+}

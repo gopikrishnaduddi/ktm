@@ -1,0 +1,187 @@
+/* ---------------------------------------------------------------- Button */
+.btn {
+  --h: 52px;
+  --pill: var(--orange);
+  --ink-on: var(--ink);
+  --wheel: var(--ink);
+  --wheel-ink: var(--orange);
+  --mx: 0px; --my: 0px; --ax: 0px; --ay: 0px;
+  position: relative;
+  display: inline-flex;
+  height: var(--h);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.005em;
+  isolation: isolate;
+  transform: translate(var(--mx), var(--my));
+  transition: transform 0.45s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  flex: none;
+}
+.btn--sm { --h: 44px; font-size: 15px; }
+.btn--lg { --h: 58px; font-size: 18px; }
+.btn--orange { --pill: var(--orange); --ink-on: var(--ink); --wheel: var(--ink); --wheel-ink: var(--orange); }
+.btn--dark { --pill: var(--ink); --ink-on: var(--white); --wheel: var(--orange); --wheel-ink: var(--ink); }
+.btn--light { --pill: var(--white); --ink-on: var(--ink); --wheel: var(--ink); --wheel-ink: var(--white); }
+.btn--outline { --pill: transparent; --ink-on: var(--white); --wheel: var(--white); --wheel-ink: var(--ink); }
+
+.btn-body {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 0 calc((var(--h) - 40px) / 2) 0 26px;
+  border-radius: inherit;
+  background: var(--pill);
+  color: var(--ink-on);
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: inset(0 calc(100% - var(--h)) 0 0 round 999px);
+}
+.btn--outline .btn-body { box-shadow: inset 0 0 0 1.5px rgba(247, 245, 242, 0.55); }
+.btn-label { position: relative; z-index: 2; white-space: nowrap; transition: color 0.35s ease; }
+.btn-wheel {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--wheel);
+  color: var(--wheel-ink);
+  flex: none;
+  transform: translateX(calc(var(--h) - var(--w, 160px))) rotate(-1turn);
+}
+.btn-arrows { position: relative; width: 18px; height: 18px; overflow: hidden; transform: translate(calc(var(--ax) - var(--mx)), calc(var(--ay) - var(--my))); transition: transform 0.45s var(--ease); }
+.btn-arrows .icon { position: absolute; inset: 0; transition: transform 0.5s var(--ease); }
+.btn-a2 { transform: translateX(-150%); }
+.btn-flood {
+  position: absolute;
+  z-index: 1;
+  right: calc((var(--h) - 40px) / 2 + 20px);
+  top: 50%;
+  width: 20px; height: 20px;
+  margin: -10px -10px 0 0;
+  border-radius: 50%;
+  background: var(--wheel);
+  transform: scale(0);
+  transition: transform 0.6s var(--ease);
+}
+.btn-ripple {
+  position: absolute;
+  z-index: 2;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+}
+.btn-ring {
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.7);
+}
+.btn.is-shock .btn-ring { animation: btn-shock 0.7s var(--ease); }
+@keyframes btn-shock {
+  0% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.75); }
+  100% { box-shadow: 0 0 0 16px rgba(255, 102, 0, 0); }
+}
+.btn-halo {
+  position: absolute; inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(from var(--halo-a, 0deg), transparent 0 62%, rgba(255, 255, 255, 0.95) 76%, transparent 88%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: halo-spin 3.2s linear infinite;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.6s;
+}
+.btn.is-in .btn-halo { opacity: 1; }
+@property --halo-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes halo-spin { to { --halo-a: 360deg; } }
+
+/* entrance: the wheel rolls in, the pill opens out of it */
+.js .btn { opacity: 0; }
+.js .btn.is-in { opacity: 1; transition: transform 0.45s var(--ease), opacity 0.2s linear; }
+.btn.is-in .btn-body {
+  clip-path: inset(0 0 0 0 round 999px);
+  transition: clip-path 0.9s var(--ease) 0.25s;
+}
+.btn.is-in .btn-wheel {
+  transform: none;
+  transition: transform 0.9s var(--ease);
+}
+html:not(.js) .btn-body, .reduced .btn-body { clip-path: none !important; }
+.reduced .btn { opacity: 1 !important; }
+html:not(.js) .btn-wheel, .reduced .btn-wheel { transform: none !important; }
+
+/* hover: the wheel floods the pill, label rolls, arrow swaps */
+@media (hover: hover) {
+  .btn:hover .btn-flood, .btn:focus-visible .btn-flood { transform: scale(40); }
+  .btn:hover .btn-label, .btn:focus-visible .btn-label { color: var(--wheel-ink); }
+  .btn--outline:hover .btn-label { color: var(--ink); }
+  .btn:hover .btn-a1, .btn:focus-visible .btn-a1 { transform: translateX(150%); }
+  .btn:hover .btn-a2, .btn:focus-visible .btn-a2 { transform: none; }
+  .btn:hover .btn-wheel { background: var(--pill); color: var(--wheel); transition: background 0.3s ease, color 0.3s ease; }
+  .btn--outline:hover .btn-wheel { background: var(--ink); color: var(--white); }
+}
+/* touch: no magnet, no flood; pressing gives a clear pressed state */
+.touch .btn { transform: none; }
+.touch .btn:active .btn-body { filter: brightness(0.86); transform: scale(0.97); transition: transform 0.12s ease; }
+
+/* ---------------------------------------------------------------- IconButton */
+.ibtn {
+  --s: 48px;
+  --ib-bg: transparent;
+  --ib-fg: var(--white);
+  --ib-fill: var(--white);
+  --ib-on: var(--ink);
+  --fx: 50%; --fy: 50%;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  color: var(--ib-fg);
+  background: var(--ib-bg);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  overflow: hidden;
+  isolation: isolate;
+  flex: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.3s ease;
+}
+.ibtn--sm { --s: 38px; }
+.ibtn--lg { --s: 64px; }
+.ibtn--dark { --ib-fg: var(--ink); --ib-fill: var(--ink); --ib-on: var(--white); }
+.ibtn--light { --ib-fg: var(--white); --ib-fill: var(--white); --ib-on: var(--ink); }
+.ibtn--solid { --ib-bg: var(--ink); --ib-fg: var(--white); --ib-fill: var(--orange); --ib-on: var(--ink); box-shadow: none; }
+.ibtn--ghost { --ib-bg: rgba(11, 11, 12, 0.35); --ib-fg: var(--white); --ib-fill: var(--white); --ib-on: var(--ink); box-shadow: none; backdrop-filter: blur(8px); }
+.touch .ibtn--ghost { backdrop-filter: none; background: rgba(11, 11, 12, 0.6); }
+.ibtn-fill {
+  position: absolute;
+  z-index: -1;
+  left: var(--fx); top: var(--fy);
+  width: 220%; height: 220%;
+  border-radius: 50%;
+  background: var(--ib-fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s var(--ease);
+}
+.ibtn .icon { transition: transform 0.45s var(--ease); }
+@media (hover: hover) {
+  .ibtn:hover { color: var(--ib-on); }
+  .ibtn:hover .ibtn-fill { transform: translate(-50%, -50%) scale(1); }
+  .ibtn-move-left:hover .icon { transform: translateX(-3px); }
+  .ibtn-move-right:hover .icon { transform: translateX(3px); }
+  .ibtn-move-turn:hover .icon { transform: rotate(90deg); }
+}
+.ibtn:active { transform: scale(0.94); }
+.ibtn[aria-pressed='true'] { color: var(--ib-on); }
+.ibtn[aria-pressed='true'] .ibtn-fill { transform: translate(-50%, -50%) scale(1); }

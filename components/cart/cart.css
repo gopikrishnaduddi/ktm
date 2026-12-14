@@ -1,0 +1,42 @@
+.cart {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(460px, 100vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  overflow: visible;
+}
+.cart::backdrop { background: rgba(0, 0, 0, 0.5); }
+.cart[open] { animation: cart-in 0.6s var(--ease); }
+.cart.is-closing { animation: cart-out 0.38s ease forwards; }
+@keyframes cart-in { from { transform: translateX(100%); } }
+@keyframes cart-out { to { transform: translateX(100%); } }
+.cart-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #111113;
+  padding: calc(env(safe-area-inset-top) + 24px) 26px calc(env(safe-area-inset-bottom) + 22px);
+  box-shadow: -30px 0 60px rgba(0, 0, 0, 0.35);
+}
+.cart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.cart-head h2 { font-size: 48px; }
+.cart-empty { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; margin-top: 12px; color: rgba(247, 245, 242, 0.85); }
+.cart-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+.cart-item { display: grid; grid-template-columns: 110px 1fr; grid-template-rows: auto auto; gap: 6px 14px; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); }
+.cart-item img { grid-row: span 2; width: 110px; height: auto; align-self: center; }
+.cart-item-text { display: flex; flex-direction: column; line-height: 1.35; }
+.cart-item-text b { font-weight: 800; font-size: 17px; }
+.cart-finish { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: rgba(247, 245, 242, 0.75); }
+.cart-finish i { width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.cart-price { font-weight: 700; }
+.cart-actions { display: flex; gap: 14px; }
+.cart-actions button { font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; color: rgba(247, 245, 242, 0.85); padding: 6px 0; }
+.cart-actions button:hover { color: var(--orange); }
+.cart-foot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 16px; margin-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 17px; }
+.cart-total { font-size: 30px; font-weight: 900; font-stretch: 100%; }

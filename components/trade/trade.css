@@ -1,0 +1,85 @@
+@property --split { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+.trade {
+  height: 100svh;
+
+  background: var(--bone);
+  padding: clamp(76px, 11vh, 110px) var(--gutter) calc(var(--bar) + clamp(20px, 4vh, 44px));
+}
+.trade-frame {
+  --split: 50%;
+  --lean: 7%;
+  --drift: 0;
+  position: relative;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--ink);
+  transition: --split 0.8s var(--ease);
+}
+.trade-frame[data-side='sell'] { --split: 61%; }
+.trade-frame[data-side='buy'] { --split: 39%; }
+.trade-half { position: absolute; inset: 0; color: var(--white); }
+.trade-half--sell { clip-path: polygon(0 0, calc(var(--split) + var(--lean)) 0, calc(var(--split) - var(--lean)) 100%, 0 100%); }
+.trade-half--buy { clip-path: polygon(calc(var(--split) + var(--lean)) 0, 100% 0, 100% 100%, calc(var(--split) - var(--lean)) 100%); }
+.trade-photo {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 118%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  will-change: transform;
+}
+.trade-half--sell .trade-photo { left: -18%; transform: translateX(calc(var(--drift) * 12%)); }
+.trade-half--buy .trade-photo { right: -18%; left: auto; transform: translateX(calc(var(--drift) * -12%)); }
+.trade-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0.15) 50%, rgba(8, 8, 10, 0.05) 100%); }
+.trade-half--buy .trade-shade { background: linear-gradient(0deg, rgba(8, 8, 10, 0.7) 0%, rgba(8, 8, 10, 0.1) 55%, rgba(8, 8, 10, 0) 100%); }
+.trade-text {
+  position: absolute;
+  bottom: clamp(24px, 5vh, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8vh, 18px);
+  width: min(30%, 440px);
+}
+.trade-half--sell .trade-text { left: clamp(24px, 3.4vw, 56px); align-items: flex-start; }
+.trade-half--buy .trade-text { right: clamp(24px, 3.4vw, 56px); align-items: flex-end; text-align: right; }
+.trade-title { font-size: clamp(36px, min(4.4vw, 7.6vh), 84px); }
+.trade-line { font-size: clamp(15px, 1.25vw, 18px); color: rgba(247, 245, 242, 0.9); }
+.trade-line-cut {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: linear-gradient(var(--bone), var(--bone)) no-repeat;
+  clip-path: polygon(calc(var(--split) + var(--lean) - 0.35%) 0, calc(var(--split) + var(--lean) + 0.35%) 0, calc(var(--split) - var(--lean) + 0.35%) 100%, calc(var(--split) - var(--lean) - 0.35%) 100%);
+}
+/* on touch the stylesheet does the drift, no script on every frame */
+@supports (animation-timeline: view()) {
+  .touch .trade-half--sell .trade-photo { animation: trade-drift-l linear both; animation-timeline: view(); }
+  .touch .trade-half--buy .trade-photo { animation: trade-drift-r linear both; animation-timeline: view(); }
+}
+@keyframes trade-drift-l { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+@keyframes trade-drift-r { from { transform: translateX(6%); } to { transform: translateX(-6%); } }
+
+/* upright phones: one above the other, both on one screen */
+@media (max-aspect-ratio: 82/100) {
+  .trade { padding: 80px 12px calc(var(--bar) + 12px); }
+  .trade-half--sell { clip-path: polygon(0 0, 100% 0, 100% calc(var(--split) - 4%), 0 calc(var(--split) + 4%)); }
+  .trade-half--buy { clip-path: polygon(0 calc(var(--split) + 4%), 100% calc(var(--split) - 4%), 100% 100%, 0 100%); }
+  .trade-line-cut { clip-path: polygon(0 calc(var(--split) + 3.6%), 100% calc(var(--split) - 4.4%), 100% calc(var(--split) - 3.6%), 0 calc(var(--split) + 4.4%)); }
+  .trade-frame[data-side='sell'], .trade-frame[data-side='buy'] { --split: 50%; }
+  .trade-photo { width: 100%; height: 56%; }
+  .trade-half--sell .trade-photo { left: 0; top: 0; bottom: auto; }
+  .trade-half--buy .trade-photo { left: 0; right: 0; top: auto; bottom: 0; }
+  .trade-text { width: auto; left: 20px !important; right: 20px !important; gap: 8px; }
+  .trade-half--sell .trade-text { bottom: auto; top: 20px; }
+  .trade-half--buy .trade-text { bottom: 20px; align-items: flex-start; text-align: left; }
+  .trade-title { font-size: clamp(30px, 9vw, 44px); }
+  .trade-line { font-size: 14px; }
+  .trade-half--sell .trade-shade { background: linear-gradient(180deg, rgba(8, 8, 10, 0.75) 0%, rgba(8, 8, 10, 0.1) 46%, rgba(8, 8, 10, 0) 100%); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .trade { padding: 60px var(--gutter) 12px; }
+  .trade-title { font-size: clamp(26px, 8vh, 40px); }
+  .trade-line { font-size: 13px; }
+  .trade-text { gap: 6px; bottom: 16px; width: 40%; }
+}

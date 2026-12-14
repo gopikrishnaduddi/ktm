@@ -1,0 +1,226 @@
+.bikes { height: 190vh; background: #0d0705; }
+.bikes-pin { background: radial-gradient(120% 80% at 50% 60%, #2a1208 0%, #0d0705 60%); touch-action: pan-y; }
+.bikes.is-config .bikes-pin { touch-action: none; }
+.bikes-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.bikes-canvas.is-ready { opacity: 1; }
+.bikes-still {
+  position: absolute; left: 0; right: 0; bottom: 18%;
+  display: flex; justify-content: center; align-items: flex-end;
+  gap: 0;
+  padding: 0 var(--gutter);
+}
+.bikes-still img { width: 21%; height: auto; margin: 0 -1.2%; }
+
+.bikes-head {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  top: calc(env(safe-area-inset-top) + clamp(96px, 14vh, 128px));
+  max-width: 60vw;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.7s var(--ease);
+}
+.bikes.is-config .bikes-head { opacity: 0; transform: translateY(-20px); }
+.bikes-title { font-size: var(--h2); }
+.bikes-sub { margin-top: clamp(10px, 1.6vh, 18px); font-size: clamp(15px, 1.3vw, 19px); color: rgba(247, 245, 242, 0.86); }
+
+/* names: real buttons laid over the bikes */
+.bikes-names { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.bike-name {
+  position: absolute;
+  left: 0; top: 0;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.bikes-names.is-parked .bike-name[data-visible='true'] { opacity: 1; }
+.bikes-names.is-parked .bike-name:nth-child(1) { transition-delay: 0.32s; }
+.bikes-names.is-parked .bike-name:nth-child(2) { transition-delay: 0.24s; }
+.bikes-names.is-parked .bike-name:nth-child(3) { transition-delay: 0.16s; }
+.bikes-names.is-parked .bike-name:nth-child(4) { transition-delay: 0.08s; }
+.bikes.is-config .bike-name { opacity: 0 !important; transition-delay: 0s !important; }
+.bike-hit {
+  position: absolute; inset: 0;
+  pointer-events: auto;
+  border-radius: 18px;
+}
+.bikes-names:not(.is-parked) .bike-hit, .bikes.is-config .bike-hit { pointer-events: none; }
+.bike-label {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  text-align: center;
+}
+.bike-label-name { font-size: clamp(22px, min(2.2vw, 3.6vh), 38px); color: var(--white); transition: color 0.35s ease; }
+.bike-label-price { font-size: clamp(14px, 1.2vw, 18px); color: rgba(247, 245, 242, 0.75); font-weight: 500; }
+.bike-label-line {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 4px;
+  background: var(--orange);
+  transform: skewX(-24deg) scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s var(--ease);
+}
+@media (hover: hover) {
+  .bike-hit:hover .bike-label-name, .bike-hit:focus-visible .bike-label-name { color: var(--orange); }
+  .bike-hit:hover .bike-label-line, .bike-hit:focus-visible .bike-label-line { transform: skewX(-24deg) scaleX(1); }
+}
+.bikes-names.is-still { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8%; }
+.bikes-names.is-still .bike-name { position: relative; opacity: 1; width: 19%; height: 60px; transform: none !important; }
+
+/* ---------------------------------------------------------------- configurator panel */
+.cfg {
+  --pw: clamp(360px, 30vw, 520px);
+  position: absolute;
+  z-index: 5;
+  top: 0; right: 0; bottom: 0;
+  width: var(--pw);
+  padding: clamp(28px, 4.5vh, 48px) clamp(24px, 2.6vw, 48px) calc(var(--bar) + clamp(24px, 4vh, 44px));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.4vh, 26px);
+  background: #0b0b0c;
+  color: var(--white);
+  transform: translateX(100%);
+  transition: transform 0.9s var(--ease);
+  overflow: hidden;
+}
+.cfg[data-open='true'] { transform: none; transition-delay: 0.15s; }
+.cfg-back {
+  display: inline-flex; align-items: center; gap: 12px;
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 6px 0;
+}
+.cfg-back-arrows { position: relative; width: 18px; height: 18px; overflow: hidden; display: block; }
+.cfg-back-arrows .icon { position: absolute; inset: 0; transition: transform 0.5s var(--ease); }
+.cfg-a2 { transform: translateX(150%); }
+@media (hover: hover) {
+  .cfg-back:hover .cfg-a1 { transform: translateX(-150%); }
+  .cfg-back:hover .cfg-a2 { transform: none; }
+}
+.cfg-body { display: flex; flex-direction: column; gap: clamp(12px, 2.2vh, 24px); min-height: 0; flex: 1; }
+.cfg-name { font-size: clamp(42px, min(4.4vw, 8vh), 84px); }
+.cfg-name .hl-line { text-wrap: balance; }   /* "1390 SUPER / DUKE R", never a lone "R" */
+.cfg-price { font-size: clamp(24px, 3.4vh, 34px); font-weight: 800; font-stretch: 100%; margin-top: calc(clamp(12px, 2.2vh, 24px) * -0.5); }
+.cfg-group { display: flex; flex-direction: column; gap: 12px; }
+.cfg-label { display: flex; gap: 14px; align-items: baseline; font-weight: 700; font-size: 18px; }
+.cfg-label-val { font-weight: 400; color: rgba(247, 245, 242, 0.7); }
+.cfg-swatches { display: flex; gap: 12px; }
+.cfg-swatch {
+  flex: 1;
+  height: clamp(40px, 6vh, 54px);
+  border-radius: 6px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: flex 0.6s var(--ease), box-shadow 0.3s ease;
+}
+.cfg-swatch[aria-checked='true'] { flex: 2.6; box-shadow: 0 0 0 2px #0b0b0c, 0 0 0 4px var(--white); }
+.cfg-looks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(247, 245, 242, 0.14);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cfg-looks button {
+  height: clamp(44px, 6.4vh, 62px);
+  font-weight: 700;
+  font-size: 18px;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+.cfg-looks button[aria-checked='true'] { background: var(--white); color: var(--ink); }
+.cfg-specs { display: flex; flex-direction: column; margin: 0; }
+.cfg-specs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(8px, 1.3vh, 13px) 0;
+  border-top: 1px solid rgba(247, 245, 242, 0.12);
+  font-size: clamp(14px, 1.9vh, 17px);
+}
+.cfg-specs dt { color: rgba(247, 245, 242, 0.72); }
+.cfg-specs dd { margin: 0; font-weight: 700; text-align: right; }
+.cfg-actions { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
+.cfg-hint { font-size: 14px; color: rgba(247, 245, 242, 0.6); }
+
+/* low laptops: specs in two rows of three, so the panel never scrolls */
+@media (min-aspect-ratio: 82/100) and (max-height: 820px) {
+  .cfg-specs { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 14px; }
+  .cfg-specs > div { flex-direction: column; gap: 2px; }
+  .cfg-specs dd { text-align: left; }
+}
+@media (min-aspect-ratio: 82/100) and (max-height: 640px) {
+  .cfg-hint { display: none; }
+  .cfg-name { font-size: clamp(34px, 7vh, 54px); }
+}
+
+/* upright screens: bike on top, panel below, back button floating over the bike */
+@media (max-aspect-ratio: 82/100) {
+  .bikes-head { max-width: none; right: var(--gutter); top: calc(env(safe-area-inset-top) + 92px); }
+  .bike-label-name { font-size: clamp(18px, 5vw, 26px); }
+  .bike-label-price { font-size: 13px; }
+  .cfg {
+    --pw: 100%;
+    top: auto;
+    height: calc(56% - var(--bar) * 0.3);
+    padding: 22px var(--gutter) calc(var(--bar) + 18px);
+    gap: 12px;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(105%);
+    overflow: visible;
+  }
+  .cfg[data-open='true'] { transform: none; }
+  .cfg-back {
+    position: absolute;
+    top: calc(-44vh + env(safe-area-inset-top) + 14px);
+    left: var(--gutter);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(11, 11, 12, 0.6);
+    font-size: 15px;
+  }
+  .cfg-body { gap: clamp(8px, 1.4vh, 14px); }
+  .cfg-name { font-size: clamp(32px, min(10vw, 5.4vh), 52px); }
+  .cfg-price { font-size: 20px; margin-top: 0; }
+  .cfg-group { gap: 6px; }
+  .cfg-label { font-size: 15px; }
+  .cfg-swatch { height: clamp(32px, 4.6vh, 42px); }
+  .cfg-looks button { height: clamp(36px, 5vh, 46px); font-size: 15px; }
+  .cfg-specs { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 10px; }
+  .cfg-specs > div { flex-direction: column; gap: 0; padding: 5px 0; font-size: 13px; }
+  .cfg-specs dd { text-align: left; }
+  .cfg-hint { display: none; }
+  .cfg-actions .btn { align-self: stretch; }
+  .cfg-actions .btn .btn-body { width: 100%; justify-content: space-between; }
+}
+/* phones on their side: words left, picture right */
+@media (max-height: 520px) and (orientation: landscape) {
+  .cfg { --pw: 46vw; padding: 14px 20px; gap: 8px; }
+  .cfg-body { gap: 8px; }
+  .cfg-name { font-size: 34px; }
+  .cfg-price { font-size: 18px; margin-top: 0; }
+  .cfg-label { font-size: 14px; }
+  .cfg-swatch { height: 28px; }
+  .cfg-looks button { height: 32px; font-size: 14px; }
+  .cfg-specs { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8px; }
+  .cfg-specs > div { flex-direction: column; padding: 3px 0; font-size: 12px; gap: 0; }
+  .cfg-specs dd { text-align: left; }
+  .cfg-hint { display: none; }
+  .cfg-back { font-size: 14px; }
+  .bikes-head { top: 70px; }
+  .bikes-title { font-size: clamp(34px, 11vh, 60px); }
+}

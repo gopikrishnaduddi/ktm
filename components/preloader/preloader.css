@@ -1,0 +1,20 @@
+.pre {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  background: #000;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+html:not(.js) .pre { display: none; }
+.pre--leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.pre-film {
+  width: min(78vw, 640px);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+/* failsafe: even if scripts never run, the intro leaves on its own */
+.pre { animation: pre-failsafe 0.6s ease 3.4s forwards; }
+.pre--leaving { animation: none; }
+@keyframes pre-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }

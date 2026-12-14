@@ -1,0 +1,12 @@
+.slats { position: fixed; inset: 0; z-index: 400; pointer-events: none; display: flex; }
+.slats span {
+  flex: 1;
+  margin: 0 -1px;
+  background: var(--orange);
+  transform: scaleX(0) skewX(-6deg);
+  transform-origin: 0 50%;
+}
+.slats[data-phase='in'] { pointer-events: auto; }
+.slats[data-phase='in'] span { transform: scaleX(1.06) skewX(-6deg); transition: transform 0.42s var(--ease) calc(var(--i) * 50ms); }
+.slats[data-phase='out'] span { transform: scaleX(0) skewX(-6deg); transform-origin: 100% 50%; transition: transform 0.5s var(--ease) calc(var(--i) * 50ms); }
+.slats[data-phase='idle'] span { transition: none; }

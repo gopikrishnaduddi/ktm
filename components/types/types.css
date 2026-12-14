@@ -1,0 +1,170 @@
+.types {
+  height: 100svh;
+
+  background: var(--bone);
+  color: var(--ink);
+  overflow: hidden;
+  --hot: var(--white);
+}
+.doors {
+  --closed: 11.5%;
+  --gap: clamp(6px, 0.6vw, 10px);
+  position: absolute;
+  top: clamp(70px, 11vh, 110px);
+  bottom: calc(var(--bar) * 0.5);
+  left: -5vh;
+  right: -5vh;
+  display: flex;
+  gap: var(--gap);
+}
+.door-probe { position: absolute; visibility: hidden; white-space: nowrap; font-size: 100px; left: -9999px; top: 0; }
+.door {
+  position: relative;
+  flex: 0 0 var(--closed);
+  background: var(--orange);
+  transform: skewX(-6deg);
+  overflow: hidden;
+  transition: flex-basis 0.8s var(--ease), flex-grow 0.8s var(--ease), background 0.5s ease;
+}
+.door.is-open { flex: 1 1 auto; background: var(--bone); }
+.js .door { clip-path: inset(0 0 100% 0); }
+.js .doors.is-in .door { clip-path: inset(0 0 0 0); transition: clip-path 1s var(--ease) calc(var(--d) * 90ms), flex-basis 0.8s var(--ease), flex-grow 0.8s var(--ease), background 0.5s ease; }
+.reduced .door { clip-path: none !important; }
+.door-inner {
+  position: absolute;
+  inset: 0 -12%;
+  padding: clamp(24px, 4.4vh, 52px) calc(12% + clamp(20px, 2.4vw, 40px)) clamp(20px, 4vh, 44px);
+  transform: skewX(6deg);
+}
+.door-title { position: relative; z-index: 2; }
+.door-name {
+  display: block;
+  font-size: clamp(14px, min(2.2vw, 4.2vh), 40px);
+  color: var(--ink);
+  white-space: nowrap;
+  text-align: left;
+  line-height: 0.86;
+  transition: font-size 0.7s var(--ease), color 0.4s ease;
+}
+.door-ch { display: inline-block; font-stretch: 62%; transition: font-stretch 0.7s var(--ease) calc(var(--i) * 32ms); }
+.door.is-open .door-name { font-size: var(--fs-open, 120px); color: var(--orange); }
+.door.is-open .door-ch { font-stretch: var(--st, 100%); }
+
+.door-art {
+  position: absolute;
+  z-index: 1;
+  right: -4%;
+  bottom: -2%;
+  width: 520%;
+  max-width: none;
+  transition: width 0.8s var(--ease), right 0.8s var(--ease), bottom 0.8s var(--ease);
+}
+.door-art img { width: 100%; height: auto; }
+.door-print { filter: url(#two-ink); opacity: 0.92; transition: opacity 0.6s ease; }
+.door-photo { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s ease 0.15s; }
+.door-shadow {
+  position: absolute; left: 12%; right: 8%; bottom: 2%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.door.is-open .door-art { width: min(58%, 74vh); right: 4%; bottom: 4%; }
+.door.is-open .door-print { opacity: 0; }
+.door.is-open .door-photo { opacity: 1; }
+.door.is-open .door-shadow { opacity: 1; }
+
+.door-body {
+  position: absolute;
+  z-index: 2;
+  left: calc(12% + clamp(20px, 2.4vw, 40px));
+  bottom: clamp(20px, 4vh, 44px);
+  width: min(34%, 300px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.2vh, 22px);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.5s var(--ease);
+  pointer-events: none;
+}
+.door.is-open .door-body { opacity: 1; transform: none; transition: opacity 0.5s ease 0.35s, transform 0.8s var(--ease) 0.35s; pointer-events: auto; }
+.door-line { font-size: clamp(16px, 2.4vh, 21px); line-height: 1.4; }
+.door-models { display: flex; flex-direction: column; border-top: 1px solid rgba(11, 11, 12, 0.14); }
+.door-model {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: clamp(8px, 1.6vh, 14px) 0 clamp(8px, 1.6vh, 14px) 24px;
+  border-bottom: 1px solid rgba(11, 11, 12, 0.14);
+  text-align: left;
+}
+.door-model-name { font-weight: 700; font-size: clamp(17px, 2.4vh, 21px); line-height: 1.2; color: rgba(11, 11, 12, 0.55); transition: color 0.3s ease; }
+.door-model-price { font-size: clamp(15px, 2.1vh, 19px); color: rgba(11, 11, 12, 0.55); }
+.door-model[aria-pressed='true'] .door-model-name, .door-model[aria-pressed='true'] .door-model-price { color: var(--ink); }
+.door-marker {
+  position: absolute; left: 4px; top: 22%; bottom: 22%;
+  width: 5px;
+  background: var(--orange);
+  transform: skewX(-12deg) scaleY(0);
+  transition: transform 0.45s var(--ease);
+}
+.door-model[aria-pressed='true'] .door-marker { transform: skewX(-12deg) scaleY(1); }
+
+/* upright screens: doors stack; one open door and four strips always make one screen */
+@media (max-aspect-ratio: 82/100) {
+  .doors {
+    --strip: clamp(52px, 8.4svh, 80px);
+    flex-direction: column;
+    left: 0; right: 0;
+    top: 76px;
+    bottom: calc(var(--bar) * 0.5 + 10px);
+    padding: 0 12px;
+  }
+  .door { flex: 0 0 var(--strip); transform: skewY(-2deg); }
+  .door.is-open { flex: 1 1 auto; }
+  .door-inner { inset: -10px 0; padding: 22px 18px 20px; transform: skewY(2deg); }
+  .door-name { font-size: clamp(26px, 5vh, 40px); }
+  .door-art { width: 62%; right: -10%; bottom: auto; top: 0; }
+  .door.is-open .door-art { width: min(68%, 40vh); right: 4%; top: auto; bottom: calc(26px + 11em); font-size: 15px; }
+  .door-body { left: 18px; right: 18px; width: auto; bottom: 26px; gap: 10px; }
+  .door-line { font-size: 15px; }
+  .door-models { flex-direction: row; gap: 12px; border-top: 0; }
+  .door-model { flex: 1; border-bottom: 0; border-top: 1px solid rgba(11, 11, 12, 0.14); padding: 6px 0 6px 18px; }
+  .door-model-name { font-size: 15px; }
+  .door-model-price { font-size: 14px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .doors { top: 60px; }
+  .door-inner { padding: 14px calc(12% + 14px); }
+  .door-body { gap: 6px; bottom: 12px; width: 40%; }
+  .door-line { font-size: 13px; }
+  .door-model { padding: 4px 0 4px 18px; }
+  .door-model-name, .door-model-price { font-size: 13px; }
+}
+/* the first door starts off screen: keep its words on screen */
+@media (min-aspect-ratio: 82/100) {
+  .door:first-child .door-inner { padding-left: calc(12% + 5vh + clamp(20px, 2.4vw, 40px)); }
+  .door:first-child .door-body { left: calc(12% + 5vh + clamp(20px, 2.4vw, 40px)); }
+  .door:last-child .door-inner { padding-right: calc(12% + 5vh + clamp(20px, 2.4vw, 40px)); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .door-line { display: none; }
+  .door-models { flex-direction: row; gap: 10px; border-top: 0; }
+  .door-model { border-bottom: 0; border-top: 1px solid rgba(11, 11, 12, 0.14); }
+  .door-body .btn { --h: 40px; font-size: 14px; }
+  .door.is-open .door-art { width: min(52%, 64vh); }
+}
+/* short upright screens: the bike stands beside the models instead of above them */
+@media (max-aspect-ratio: 82/100) and (max-height: 700px) {
+  .doors { --strip: clamp(44px, 7.6svh, 80px); }
+  .door-line { display: none; }
+  .door.is-open .door-art { width: 46%; right: 3%; bottom: 30px; }
+  .door-body { right: auto; width: 50%; bottom: 22px; }
+  .door-models { flex-direction: column; gap: 0; }
+  .door-model { padding: 4px 0 4px 18px; }
+  .door-body .btn { --h: 42px; font-size: 14px; }
+}

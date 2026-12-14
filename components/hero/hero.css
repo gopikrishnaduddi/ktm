@@ -1,0 +1,117 @@
+.hero { height: 400vh; background: #05070c; }
+.hero-pin { color: var(--white); }
+.hero-poster, .hero-poster img, .hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-poster img { object-fit: cover; }
+.hero-canvas { opacity: 0; transition: opacity 0.4s ease; }
+.hero-canvas.is-ready { opacity: 1; }
+.hero-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 7, 12, 0.45) 0%, rgba(5, 7, 12, 0) 22%, rgba(5, 7, 12, 0) 62%, rgba(5, 7, 12, 0.6) 100%);
+  pointer-events: none;
+}
+
+.hero-messages { position: absolute; inset: 0; pointer-events: none; }
+.hero-msg {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vh, 22px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.hero-msg[data-on='true'] { opacity: 1; visibility: visible; transition: opacity 0.2s ease; }
+html:not(.js) .hero-msg:first-child { opacity: 1; visibility: visible; }
+.hero-msg--center { align-items: center; text-align: center; top: 47%; }
+.hero-msg--left { align-items: flex-start; max-width: min(760px, 62vw); top: auto; bottom: calc(var(--bar) + clamp(120px, 16vh, 190px)); transform: none; }
+.hero-msg--right { align-items: flex-end; text-align: right; left: auto; max-width: min(760px, 62vw); top: 30%; transform: none; }
+.hero-kicker { font-size: clamp(16px, 2.2vh, 22px); }
+.hero-title { font-size: var(--h2); text-shadow: 0 4px 40px rgba(0, 0, 0, 0.35); }
+.hero-title--big { font-size: clamp(64px, min(13.5vw, 21vh), 260px); line-height: 0.82; }
+.hero-text {
+  max-width: 34em;
+  font-size: clamp(15px, 1.3vw, 19px);
+  color: rgba(247, 245, 242, 0.9);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+.hero-msg--center .hero-text { font-size: clamp(16px, 1.4vw, 20px); }
+
+/* scroll cue: two blinking arrows */
+.hero-cue {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--bar) + clamp(24px, 5vh, 48px));
+  transform: translateX(-50%);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease);
+}
+.hero-cue.is-gone { opacity: 0; transform: translate(-50%, 20px); }
+.hero-cue-ring {
+  position: relative;
+  display: block;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(247, 245, 242, 0.55);
+}
+.hero-cue-ring .icon { position: absolute; left: 17px; }
+.hero-cue-a { top: 12px; animation: cue-blink 1.6s ease-in-out infinite; }
+.hero-cue-b { top: 20px; animation: cue-blink 1.6s ease-in-out 0.3s infinite; }
+@keyframes cue-blink { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+
+.hero-stats {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(var(--bar) + clamp(24px, 5vh, 52px));
+  display: flex;
+  gap: clamp(18px, 3vw, 48px);
+}
+.hero-stats li { display: flex; align-items: flex-start; gap: 10px; }
+.hero-stat-icon { color: var(--orange); margin-top: 4px; }
+.hero-stat-text { display: flex; flex-direction: column; }
+.hero-stat-num { font-size: clamp(24px, 2.4vw, 34px); font-weight: 900; font-stretch: 100%; line-height: 1; }
+.hero-stat-label { font-size: clamp(13px, 1.1vw, 16px); color: rgba(247, 245, 242, 0.8); }
+
+/* upright phones: messages centred low, stats in a row along the bottom */
+@media (max-aspect-ratio: 4/5) {
+  .hero-msg--left, .hero-msg--right {
+    left: var(--gutter); right: var(--gutter);
+    max-width: none;
+    top: auto;
+    bottom: calc(var(--bar) + 150px);
+    align-items: flex-start;
+    text-align: left;
+  }
+  .hero-msg--center { top: 44%; }
+  .hero-title--big { font-size: clamp(60px, 22vw, 120px); }
+  .hero-stats {
+    left: var(--gutter); right: var(--gutter);
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-stats li { flex-direction: column; gap: 4px; }
+  .hero-stat-icon { width: 20px; height: 20px; }
+  .hero-cue { bottom: calc(var(--bar) + 110px); }
+}
+/* phones on their side: words left, picture right */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-msg--center { align-items: flex-start; text-align: left; left: var(--gutter); right: auto; max-width: 50vw; top: 54%; }
+  .hero-msg--right { left: var(--gutter); right: auto; align-items: flex-start; text-align: left; top: auto; bottom: calc(var(--bar) + 70px); }
+  .hero-msg--left { bottom: calc(var(--bar) + 70px); }
+  .hero-title--big { font-size: clamp(48px, 15vh, 92px); }
+  .hero-title { font-size: clamp(34px, 11vh, 64px); }
+  .hero-text { max-width: 44vw; font-size: 14px; }
+  .hero-stats { bottom: 14px; gap: 18px; }
+  .hero-stats li { gap: 6px; }
+  .hero-stat-num { font-size: 20px; }
+  .hero-stat-label { font-size: 12px; }
+  .hero-cue { display: none; }
+}

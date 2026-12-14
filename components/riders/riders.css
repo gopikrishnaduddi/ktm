@@ -1,0 +1,72 @@
+.riders { height: 860vh; background: #f1efea; color: var(--ink); }
+.riders-pin { background: #f1efea; }
+.riders-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease; }
+.riders-canvas.is-ready { opacity: 1; }
+.riders-wait { position: absolute; inset: 0; display: grid; place-items: center; }
+.riders-wait span { font-size: var(--h2); color: rgba(11, 11, 12, 0.12); }
+
+.riders-rooms {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--bar) + clamp(18px, 4vh, 36px));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+}
+.riders-room {
+  position: relative;
+  height: clamp(40px, 6vh, 56px);
+  padding: 0 clamp(16px, 2vw, 30px);
+  font-weight: 900;
+  font-stretch: 75%;
+  font-size: clamp(18px, 2.4vh, 26px);
+  color: var(--white);
+  isolation: isolate;
+  transition: color 0.3s ease;
+}
+.riders-room::before {
+  content: '';
+  position: absolute; inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: skewX(-14deg);
+  transition: background 0.35s ease, transform 0.45s var(--ease);
+}
+.riders-room[aria-current='true'] { color: var(--ink); }
+.riders-room[aria-current='true']::before { background: var(--orange); transform: skewX(-14deg) scale(1.08); }
+@media (hover: hover) {
+  .riders-room:hover::before { transform: skewX(-14deg) translateY(-3px); }
+}
+
+.riders-end {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  bottom: calc(var(--bar) + clamp(90px, 13vh, 130px));
+  max-width: min(460px, 70vw);
+  padding: clamp(16px, 2.4vh, 26px) clamp(18px, 2vw, 28px);
+  border-radius: 18px;
+  background: rgba(11, 11, 12, 0.88);
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.7s var(--ease);
+  pointer-events: none;
+}
+.riders-end.is-on { opacity: 1; transform: none; }
+.riders-end-text { font-size: clamp(14px, 1.9vh, 17px); }
+.riders-rating { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; font-weight: 900; font-stretch: 100%; font-size: clamp(30px, 4.6vh, 44px); line-height: 1; }
+.riders-star { color: var(--orange); font-size: 0.8em; }
+.riders-rating-label { font-size: 15px; font-weight: 500; color: rgba(247, 245, 242, 0.7); }
+
+@media (max-aspect-ratio: 82/100) {
+  .riders-room { padding: 0 14px; font-size: 18px; }
+  .riders-end { left: var(--gutter); right: var(--gutter); max-width: none; bottom: calc(var(--bar) + 84px); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .riders-room { height: 36px; font-size: 16px; }
+  .riders-end { bottom: 60px; max-width: 46vw; padding: 10px 14px; }
+  .riders-end-text { font-size: 13px; }
+  .riders-rating { font-size: 26px; margin-top: 6px; }
+}
